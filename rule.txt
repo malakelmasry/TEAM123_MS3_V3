@@ -1,0 +1,72 @@
+MATCH (p:Passenger)-[:TOOK]->(j:Journey)
+WITH 
+    p,
+    j.food_satisfaction_score AS food,
+    j.arrival_delay_minutes AS delay,
+    j.number_of_legs AS legs,
+    j.actual_flown_miles AS miles
+
+// Delay raw
+WITH 
+    p, food, delay, legs, miles,
+    round( (abs(delay) / 20.0) * 10 ) / 10.0 AS delay_raw
+
+WITH 
+    p, food, legs, miles,
+    CASE 
+        WHEN delay_raw < 0 THEN 0
+        WHEN delay_raw > 5 THEN 5
+        ELSE delay_raw
+    END AS delay_raw_clamped
+
+WITH 
+    p, food, legs, miles,
+    round( (5 - delay_raw_clamped) * 10 ) / 10.0 AS delay_score
+
+// Legs raw
+WITH 
+    p, food, delay_score, miles,
+    round( (legs * 1.5) * 10 ) / 10.0 AS legs_raw
+
+WITH 
+    p, food, delay_score, miles,
+    CASE 
+        WHEN legs_raw < 0 THEN 0
+        WHEN legs_raw > 5 THEN 5
+        ELSE legs_raw
+    END AS legs_raw_clamped
+
+WITH 
+    p, food, delay_score, miles,
+    round( (5 - legs_raw_clamped) * 10 ) / 10.0 AS legs_score
+
+// Miles raw 
+WITH 
+    p, food, delay_score, legs_score,
+    round( (miles / 3000.0) * 10 ) / 10.0 AS miles_raw
+
+WITH 
+    p, food, delay_score, legs_score,
+    CASE 
+        WHEN miles_raw < 0 THEN 0
+        WHEN miles_raw > 5 THEN 5
+        ELSE miles_raw
+    END AS miles_raw_clamped
+
+WITH 
+    p, food, delay_score, legs_score,
+    round( (5 - miles_raw_clamped) * 10 ) / 10.0 AS miles_score
+
+// Final score
+WITH 
+    p,
+    round( (
+        0.5  * food +
+        0.35 * delay_score +
+        0.1  * legs_score +
+        0.05 * miles_score
+    ) * 10 ) / 10.0 AS overall_satisfaction_score
+
+WHERE overall_satisfaction_score > 3
+
+RETURN count(p) AS satisfied_passenger_count;

@@ -1,0 +1,83 @@
+[
+  {
+    "question": "Which flights operate from LAX to IAX?",
+    "intent": "route_insight",
+    "answer": "{'flight_id': '1182', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'E3XXC7'}
+              {'flight_id': '1414', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'LGXX2S'}
+              {'flight_id': '1414', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'CHXXN8'}
+              {'flight_id': '1636', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'J1XXDT'}
+              {'flight_id': '1636', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'K0XXSM'}
+              {'flight_id': '1636', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'IGXXW1'}
+              {'flight_id': '1653', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'NBXXTQ'}
+              {'flight_id': '1653', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'A1XXCJ'}
+              {'flight_id': '1681', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'NJXX31'}
+              {'flight_id': '1715', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'JQXXCN'}
+              {'flight_id': '1735', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'CJXXHN'}
+              {'flight_id': '1962', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'GMXXZX'}
+              {'flight_id': '2281', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'BXXXM5'}
+              {'flight_id': '2300', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'O6XXLT'}
+              {'flight_id': '2385', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'NZXXXC'}
+              {'flight_id': '2385', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'A8XX4R'}
+              {'flight_id': '2391', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'FEXXV3'}
+              {'flight_id': '2391', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'C6XX0R'}
+              {'flight_id': '2411', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'BTXXE0'}
+              {'flight_id': '2411', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'OJXX2S'}
+              {'flight_id': '2607', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'ONXX4C'}
+              {'flight_id': '2608', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'O9XX4X'}
+              {'flight_id': '2608', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'AZXXEF'}
+              {'flight_id': '2608', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'LWXXVP'}
+              {'flight_id': '297', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'FGXXXQ'}
+              {'flight_id': '388', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'GWXXEL'}
+              {'flight_id': '388', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'JWXXXF'}
+              {'flight_id': '388', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'PPXX6T'}
+              {'flight_id': '500', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'FLXXNQ'}
+              {'flight_id': '500', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'NGXXJ0'}
+              {'flight_id': '784', 'origin': 'LAX', 'destination': 'IAX', 'record_locator': 'JCXXYM'}"
+  },
+  {
+    "question": "Give me the total number of flights from LAX to IAX", 
+    "intent": "route_insight",
+    "answer": "31"
+  },
+  {
+    "question": "What is the most common aircraft used from LAX to IAX?", 
+    "intent": "route_insight",
+    "answer": "B737-900 (with 18 as the flight_count)"
+  },
+  {
+    "question": "For flights going from LAX to IAX, what is the most common number of legs?", 
+    "intent": "route_insight",
+    "answer": "1"
+  },
+  {
+    "question": "What is the average delay for flights from LAX to  IAX?",
+    "intent": "delay_analysis"
+    "answer": "-4.290322580645161"
+  },
+  {
+    "question": "What is the average food satisfaction for Economy class?",
+    "intent": "satisfaction_analysis",
+    "answer": "2.823"
+  },
+  {
+    "question": "How many flights arrive at LAX?",
+    "intent": "airport_congestion",
+    "answer": "122"
+  },
+  {
+    "question": "How many miles do Premier Gold passengers fly on average?",
+    "intent": "mileage_performance",
+    "answer": "2461.01851851852"
+  },
+  {
+    "question": "How many miles does the fleet B737-900 fly on average?",
+    "intent": "mileage_performance",
+    "answer": "1474.2173913043478"
+  },
+  {
+    "question": "What is the average delay by the boomer generation?",
+    "intent": "delay_analysis",
+    "answer": "-2.55"
+
+  }
+]

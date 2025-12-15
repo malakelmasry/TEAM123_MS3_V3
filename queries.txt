@@ -1,0 +1,363 @@
+# Query 1
+MATCH (f:Flight)-[:DEPARTS_FROM]->(origin:Airport)
+MATCH (f)-[:ARRIVES_AT]->(dest:Airport)
+WITH origin.station_code AS origin,
+     dest.station_code AS destination,
+     COUNT(f) AS flight_count
+RETURN origin, destination, flight_count
+ORDER BY flight_count DESC
+LIMIT 5;
+
+# Query 2
+MATCH (p:Passenger)-[:TOOK]->(j:Journey)-[:ON]->(f:Flight)
+WITH f.flight_number AS flight_id, 
+     COUNT(p) AS feedback_count
+RETURN flight_id, feedback_count
+ORDER BY feedback_count DESC
+LIMIT 11;
+
+# Query 3
+MATCH (p:Passenger)-[:TOOK]->(j:Journey)
+WHERE j.number_of_legs > 1
+WITH p.generation AS generation, 
+     COUNT(j) AS multi_leg_count, 
+     AVG(j.food_satisfaction_score) AS avg_score
+RETURN generation, multi_leg_count, avg_score
+ORDER BY multi_leg_count DESC;
+
+# Query 4
+MATCH (j:Journey)-[:ON]->(f:Flight)
+WITH f.flight_number AS flight_id, 
+     AVG(j.arrival_delay_minutes) AS avg_arrival_delay
+RETURN flight_id, avg_arrival_delay
+ORDER BY avg_arrival_delay ASC
+LIMIT 10;
+
+# Query 5
+MATCH (p:Passenger)-[:TOOK]->(j:Journey)
+WITH p.loyalty_program_level AS loyalty_level, 
+     AVG(j.actual_flown_miles) AS avg_actual_flown_miles
+RETURN loyalty_level, avg_actual_flown_miles
+ORDER BY avg_actual_flown_miles DESC
+
+# Query 6  
+MATCH (j:Journey)
+WITH j.passenger_class AS class,
+     AVG(j.arrival_delay_minutes) AS avg_delay
+RETURN class, avg_delay
+ORDER BY avg_delay DESC;
+
+# Query 7 
+MATCH (j:Journey)
+WITH j.passenger_class AS class,
+     AVG(j.food_satisfaction_score) AS avg_food_score
+RETURN class, avg_food_score
+ORDER BY avg_food_score ASC;
+
+# Query 8 
+MATCH (f:Flight)-[:DEPARTS_FROM]->(a:Airport)
+WITH a.station_code AS airport,
+     COUNT(f) AS departure_count
+RETURN airport, departure_count
+ORDER BY departure_count DESC
+LIMIT 10;
+
+# Query 9 
+MATCH (f:Flight)-[:ARRIVES_AT]->(a:Airport)
+WITH a.station_code AS airport,
+     COUNT(f) AS arrival_count
+RETURN airport, arrival_count
+ORDER BY arrival_count DESC
+LIMIT 10;
+
+# Query 10 
+MATCH (j:Journey)-[:ON]->(f:Flight)
+WITH f.fleet_type_description AS fleet,
+     AVG(j.arrival_delay_minutes) AS avg_delay
+RETURN fleet, avg_delay
+ORDER BY avg_delay DESC;
+
+# Query 11 
+MATCH (j:Journey)-[:ON]->(f:Flight)
+WITH f.fleet_type_description AS fleet,
+     AVG(j.food_satisfaction_score) AS avg_food_score
+RETURN fleet, avg_food_score
+ORDER BY avg_food_score DESC;
+
+# Query 12 
+MATCH (p:Passenger)-[:TOOK]->(j:Journey)
+WITH p.generation AS generation,
+     AVG(j.arrival_delay_minutes) AS avg_delay
+RETURN generation, avg_delay
+ORDER BY avg_delay DESC;
+
+# Query 13 
+MATCH (p:Passenger)-[:TOOK]->(j:Journey)
+WITH p.generation AS generation,
+     AVG(j.food_satisfaction_score) AS avg_food_score
+RETURN generation, avg_food_score
+ORDER BY avg_food_score ASC;
+
+# Query 14 
+MATCH (j:Journey)-[:ON]->(f:Flight)
+WHERE j.arrival_delay_minutes > 120
+RETURN f.flight_number AS flight_id,
+       j.arrival_delay_minutes AS delay
+ORDER BY delay DESC
+LIMIT 10;
+
+# Query 15 
+MATCH (j:Journey)-[:ON]->(f:Flight)
+MATCH (f)-[:DEPARTS_FROM]->(o:Airport)
+MATCH (f)-[:ARRIVES_AT]->(d:Airport)
+WITH o.station_code AS origin,
+     d.station_code AS destination,
+     AVG(j.arrival_delay_minutes) AS avg_delay
+RETURN origin, destination, avg_delay
+ORDER BY avg_delay DESC;
+
+# Query P11 Route analysis: flights by route
+MATCH (f:Flight)
+MATCH (f)-[:DEPARTS_FROM]->(o:Airport)
+MATCH (f)-[:ARRIVES_AT]->(d:Airport)
+MATCH (j:Journey)-[:ON]->(f)
+MATCH (p:Passenger)-[:TOOK]->(j)
+
+WHERE
+  ( $origin_station_code IS NULL 
+    OR o.station_code = $origin_station_code )
+AND
+  ( $destination_station_code IS NULL 
+    OR d.station_code = $destination_station_code )
+AND
+  p.record_locator IS NOT NULL   
+
+RETURN
+  f.flight_number AS flight_id,
+  o.station_code AS origin,
+  d.station_code AS destination,
+  p.record_locator AS record_locator
+ORDER BY flight_id;
+
+# Query P12 Delay analysis: average delays by route
+MATCH (f:Flight)
+OPTIONAL MATCH (f)-[:DEPARTS_FROM]->(o:Airport)
+OPTIONAL MATCH (f)-[:ARRIVES_AT]->(d:Airport)
+OPTIONAL MATCH (j:Journey)-[:ON]->(f)
+WITH f, o, d, j
+WHERE
+  ( $origin_station_code IS NULL 
+    OR (o IS NOT NULL AND o.station_code = $origin_station_code) )
+AND
+  ( $destination_station_code IS NULL 
+    OR (d IS NOT NULL AND d.station_code = $destination_station_code) )
+WITH
+  f,
+  o,
+  d,
+  AVG(j.arrival_delay_minutes) AS avg_delay
+RETURN
+  f.flight_number AS flight_id,
+  o.station_code AS origin,
+  d.station_code AS destination,
+  avg_delay
+ORDER BY avg_delay ASC;
+
+# Query P2 Delay analysis: average delays by route
+MATCH (f:Flight)
+OPTIONAL MATCH (f)-[:DEPARTS_FROM]->(o:Airport)
+OPTIONAL MATCH (f)-[:ARRIVES_AT]->(d:Airport)
+OPTIONAL MATCH (j:Journey)-[:ON]->(f)
+WHERE
+  ( $origin_station_code IS NULL 
+    OR (o IS NOT NULL AND o.station_code = $origin_station_code) )
+AND
+  ( $destination_station_code IS NULL 
+    OR (d IS NOT NULL AND d.station_code = $destination_station_code) )
+RETURN
+  $origin_station_code AS origin_airport,
+  $destination_station_code AS destination_airport,
+  AVG(j.arrival_delay_minutes) AS avg_delay;
+
+
+# Query P3 Satisfaction analysis: food by class
+MATCH (j:Journey)
+WHERE j.passenger_class = $passenger_class
+RETURN 
+    j.passenger_class AS passenger_class,
+    AVG(j.food_satisfaction_score) AS avg_food_score;
+
+
+# Query P14 Airport congestion: inbound traffic for a specific airport
+MATCH (f:Flight)-[:ARRIVES_AT]->(d:Airport)
+WHERE d.station_code = $destination_station_code
+RETURN
+  COUNT(f) AS arrival_count,
+  $destination_station_code AS destination_airport;
+
+# Query P4 Airport congestion: inbound traffic for a specific airport
+MATCH (f:Flight)-[:ARRIVES_AT]->(a:Airport)
+WHERE a.station_code = $destination_station_code
+RETURN
+   $destination_station_code AS arrival_airport,
+   COUNT(f) AS arrival_count;
+
+# Query P5 Aircraft performance: average miles by fleet
+MATCH (j:Journey)-[:ON]->(f:Flight)
+WHERE f.fleet_type_description = $fleet_type_description
+RETURN 
+    $fleet_type_description AS fleet_type_description,
+    AVG(j.actual_flown_miles) AS avg_miles;
+
+# Query P6 Loyalty analysis: miles by loyalty level
+MATCH (p:Passenger)-[:TOOK]->(j:Journey)
+WHERE p.loyalty_program_level = $loyalty_program_level
+RETURN 
+    $loyalty_program_level AS loyalty_program_level,
+    AVG(j.actual_flown_miles) AS avg_miles;
+
+
+# Query P7 Demographic analysis: delay by generation
+MATCH (p:Passenger)-[:TOOK]->(j:Journey)
+WHERE p.generation = $generation
+RETURN
+  $generation AS generation,
+  AVG(j.arrival_delay_minutes) AS avg_delay;
+
+
+# Query P1 Route analysis: flights by route
+MATCH (f:Flight)
+OPTIONAL MATCH (f)-[:DEPARTS_FROM]->(o:Airport)
+OPTIONAL MATCH (f)-[:ARRIVES_AT]->(d:Airport)
+MATCH (j:Journey)-[:ON]->(f)
+
+WITH f, o, d, j
+WHERE
+  ( $origin_station_code IS NULL 
+    OR (o IS NOT NULL AND o.station_code = $origin_station_code) )
+AND
+  ( $destination_station_code IS NULL 
+    OR (d IS NOT NULL AND d.station_code = $destination_station_code) )
+
+RETURN
+  f.flight_number AS flight_id,
+  o.station_code AS origin,
+  d.station_code AS destination
+ORDER BY flight_id;
+
+# Query P1b Route flight count
+MATCH (f:Flight)
+OPTIONAL MATCH (f)-[:DEPARTS_FROM]->(o:Airport)
+OPTIONAL MATCH (f)-[:ARRIVES_AT]->(d:Airport)
+MATCH (j:Journey)-[:ON]->(f)
+
+WITH f, o, d, j
+WHERE
+  ( $origin_station_code IS NULL 
+    OR (o IS NOT NULL AND o.station_code = $origin_station_code) )
+AND
+  ( $destination_station_code IS NULL 
+    OR (d IS NOT NULL AND d.station_code = $destination_station_code) )
+
+RETURN
+  COUNT(f) AS flight_count,
+  $origin_station_code AS origin,
+  $destination_station_code AS destination;
+
+
+# Query P8 Route insight: most common number of legs by route
+MATCH (f:Flight)
+OPTIONAL MATCH (f)-[:DEPARTS_FROM]->(o:Airport)
+OPTIONAL MATCH (f)-[:ARRIVES_AT]->(d:Airport)
+MATCH (j:Journey)-[:ON]->(f)
+
+WHERE
+  ($origin_station_code IS NULL OR (o IS NOT NULL AND o.station_code = $origin_station_code))
+  AND
+  ($destination_station_code IS NULL OR (d IS NOT NULL AND d.station_code = $destination_station_code))
+
+WITH
+  o.station_code AS origin,
+  d.station_code AS destination,
+  j.number_of_legs AS number_of_legs,
+  COUNT(j) AS leg_count
+
+ORDER BY leg_count DESC
+LIMIT 1
+
+RETURN
+  origin,
+  destination,
+  number_of_legs,
+  leg_count;
+
+# Query P9 Complex multi-leg flights by route
+MATCH (f:Flight)
+OPTIONAL MATCH (f)-[:DEPARTS_FROM]->(o:Airport)
+OPTIONAL MATCH (f)-[:ARRIVES_AT]->(d:Airport)
+MATCH (j:Journey)-[:ON]->(f)
+
+WITH f, o, d, j
+WHERE
+  ( $origin_station_code IS NULL 
+    OR (o IS NOT NULL AND o.station_code = $origin_station_code) )
+AND
+  ( $destination_station_code IS NULL 
+    OR (d IS NOT NULL AND d.station_code = $destination_station_code) )
+AND
+  ( $number_of_legs IS NULL 
+    OR j.number_of_legs > $number_of_legs )
+
+RETURN
+  f.flight_number AS flight_id,
+  o.station_code AS origin,
+  d.station_code AS destination,
+  j.number_of_legs AS number_of_legs
+ORDER BY number_of_legs DESC;
+
+
+# Query P20 Route insight: most common aircraft type by route
+MATCH (f:Flight)
+OPTIONAL MATCH (f)-[:DEPARTS_FROM]->(o:Airport)
+OPTIONAL MATCH (f)-[:ARRIVES_AT]->(d:Airport)
+
+WITH f, o, d
+WHERE
+  ( $origin_station_code IS NULL 
+    OR (o IS NOT NULL AND o.station_code = $origin_station_code) )
+AND
+  ( $destination_station_code IS NULL 
+    OR (d IS NOT NULL AND d.station_code = $destination_station_code) )
+
+RETURN
+  o.station_code AS origin,
+  d.station_code AS destination,
+  f.fleet_type_description AS aircraft_type,
+  COUNT(f) AS flight_count
+ORDER BY flight_count DESC;
+
+# Query P10 Route insight: most common aircraft type by route
+MATCH (f:Flight)
+OPTIONAL MATCH (f)-[:DEPARTS_FROM]->(o:Airport)
+OPTIONAL MATCH (f)-[:ARRIVES_AT]->(d:Airport)
+MATCH (j:Journey)-[:ON]->(f)
+
+WHERE
+  ($origin_station_code IS NULL OR (o IS NOT NULL AND o.station_code = $origin_station_code))
+  AND
+  ($destination_station_code IS NULL OR (d IS NOT NULL AND d.station_code = $destination_station_code))
+
+WITH
+  o.station_code AS origin,
+  d.station_code AS destination,
+  f.fleet_type_description AS aircraft_type,
+  COUNT(f) AS flight_count
+
+ORDER BY flight_count DESC
+LIMIT 1
+
+RETURN
+  origin,
+  destination,
+  aircraft_type,
+  flight_count;

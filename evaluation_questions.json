@@ -1,0 +1,91 @@
+[
+  {
+  "question": "Which flights operate from LAX to IAX?",
+  "intent": "route_insight",
+  "entities": {
+    "origin_station_code": "LAX",
+    "destination_station_code": "IAX"
+  },
+  "answer_type": "set",
+  "answer": [
+    1182, 1414, 1636, 1653, 1681, 1715, 1735, 1962, 2281, 2300, 2385, 2391, 2411, 2607, 2608, 297, 388, 500, 784, 245, 252, 312, 334, 371, 374, 441, 516, 598, 633, 797, 843
+  ],
+  "expected_count": 31
+  },
+  {
+    "question": "Give me the total number of flights from LAX to IAX",
+    "intent": "route_insight",
+    "entities": {
+      "origin_station_code": "LAX",
+      "destination_station_code": "IAX"
+    },
+    "answer": "31"
+  },
+  {
+    "question": "What is the most common aircraft used from LAX to IAX?",
+    "intent": "route_insight",
+    "entities": {
+      "origin_station_code": "LAX",
+      "destination_station_code": "IAX"
+    },
+    "answer": "B737-900"
+  },
+  {
+    "question": "For flights going from LAX to IAX, what is the most common number of legs?",
+    "intent": "route_insight",
+    "entities": {
+      "origin_station_code": "LAX",
+      "destination_station_code": "IAX"
+    },
+    "answer": "1"
+  },
+  {
+    "question": "What is the average delay for flights from LAX to IAX?",
+    "intent": "delay_analysis",
+    "entities": {
+      "origin_station_code": "LAX",
+      "destination_station_code": "IAX"
+    },
+    "answer": "-4.29"
+  },
+  {
+    "question": "What is the average food satisfaction for Economy class?",
+    "intent": "satisfaction_analysis",
+    "entities": {
+      "passenger_class": "Economy"
+    },
+    "answer": "2.823"
+  },
+  {
+    "question": "How many flights arrive at LAX?",
+    "intent": "airport_congestion",
+    "entities": {
+      "destination_station_code": "LAX"
+    },
+    "answer": "122"
+  },
+  {
+    "question": "How many miles do Premier Gold passengers fly on average?",
+    "intent": "mileage_performance",
+    "entities": {
+      "loyalty_program_level": "Premier Gold"
+    },
+    "answer": "2461.0185"
+  },
+  {
+    "question": "How many miles does the fleet B737-900 fly on average?",
+    "intent": "mileage_performance",
+    "entities": {
+      "fleet_type_description": "B737-900"
+    },
+    "answer": "1474.2174"
+  },
+  {
+  "question": "What is the average delay by the boomer generation?",
+  "intent": "delay_analysis",
+  "entities": {
+    "generation": "Boomer"
+  },
+  "answer": "-2.55"
+  }
+]

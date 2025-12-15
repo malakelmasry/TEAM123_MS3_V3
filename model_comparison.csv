@@ -1,0 +1,4 @@
+model,avg_accuracy,avg_response_time,avg_tokens
+Gemma,0.8100999999999999,0.9627000000000001,1284.7
+LLaMA,0.6115,6.1191,1486.9
+Mistral,0.7205,6.855700000000001,1352.0

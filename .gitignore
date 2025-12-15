@@ -1,0 +1,6 @@
+.env
+config.txt
+node_modules/
+__pycache__/
+*.pkl
+*.index
